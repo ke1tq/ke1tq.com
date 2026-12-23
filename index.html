@@ -1,0 +1,1147 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>とんかつ - MY TASKS</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 35px 18px;
+    min-height: 100vh;
+    font-family: "Yu Gothic", "Meiryo", sans-serif;
+    font-size: 17px;
+    color: #fff5d7;
+    background:
+        radial-gradient(circle at 20% 15%, #34436c 0%, transparent 30%),
+        radial-gradient(circle at 80% 80%, #293b60 0%, transparent 35%),
+        linear-gradient(135deg, #080d20, #111b38, #080d20);
+    overflow-x: hidden;
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.star {
+    position: absolute;
+    color: #fff3b0;
+    animation: twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: 0.2; }
+    to { opacity: 1; }
+}
+
+.moon {
+    position: fixed;
+    top: 25px;
+    right: 35px;
+    font-size: 75px;
+    opacity: 0.8;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.background-dino {
+    position: fixed;
+    font-size: 85px;
+    opacity: 0.12;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.dino-one {
+    bottom: 20px;
+    left: 15px;
+}
+
+.dino-two {
+    top: 40%;
+    right: 15px;
+}
+
+/* 背景のとんかつ */
+.tonkatsu-background {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.floating-tonkatsu {
+    position: absolute;
+    opacity: 0.3;
+    font-size: 45px;
+    animation: floatTonkatsu 7s ease-in-out infinite alternate;
+    filter: drop-shadow(0 4px 5px rgba(0, 0, 0, 0.3));
+}
+
+@keyframes floatTonkatsu {
+    0% {
+        transform: translateY(0px) rotate(-12deg);
+    }
+    50% {
+        transform: translateY(-22px) rotate(8deg);
+    }
+    100% {
+        transform: translateY(10px) rotate(-5deg);
+    }
+}
+
+.container {
+    position: relative;
+    z-index: 1;
+    max-width: 680px;
+    width: 100%;
+    margin: auto;
+    padding: 35px;
+    background: rgba(9, 16, 37, 0.93);
+    border: 2px solid #d6b86a;
+    border-radius: 20px;
+    box-shadow: 0 0 30px rgba(214, 184, 106, 0.18);
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+h1 {
+    font-family: Georgia, serif;
+    font-size: 42px;
+    letter-spacing: 5px;
+    color: #f5d989;
+    margin: 0;
+    text-shadow: 0 0 15px rgba(245, 217, 137, 0.3);
+}
+
+.subtitle {
+    font-size: 13px;
+    letter-spacing: 4px;
+    color: #b9c6e3;
+    margin-top: 8px;
+}
+
+.animal-area {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.animal-card {
+    text-align: center;
+    padding: 15px 5px;
+    background: #182747;
+    border: 1px solid #596b91;
+    border-radius: 12px;
+    font-size: 36px;
+}
+
+.animal-card span {
+    display: block;
+    font-size: 13px;
+    color: #e5d8aa;
+    margin-top: 5px;
+}
+
+.section-title {
+    font-size: 24px;
+    color: #f5d989;
+    margin: 0 0 18px;
+    text-align: center;
+}
+
+.calendar {
+    background: #111d38;
+    border: 1px solid #b99b58;
+    border-radius: 15px;
+    padding: 22px;
+    margin-bottom: 30px;
+}
+
+.calendar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.month-button {
+    flex: 1;
+    min-width: 0;
+    padding: 13px 8px;
+    border: 2px solid #d6b86a;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #263c64, #172747);
+    color: #ffe7a1;
+    font-size: 21px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #090f20;
+    transition: 0.2s;
+}
+
+.month-button:hover {
+    background: #354e7b;
+    transform: translateY(-2px);
+}
+
+.month-button:active {
+    transform: translateY(2px);
+    box-shadow: none;
+}
+
+.month-nav {
+    width: 48px;
+    height: 48px;
+    border: 1px solid #d6b86a;
+    border-radius: 10px;
+    background: #263c64;
+    color: #ffe7a1;
+    font-size: 23px;
+    cursor: pointer;
+}
+
+.month-nav:hover {
+    background: #3a527e;
+}
+
+.calendar-weekdays,
+.calendar-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+    text-align: center;
+}
+
+.calendar-weekdays {
+    margin-bottom: 8px;
+    color: #e4d49f;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.calendar-weekdays div:first-child {
+    color: #ff9292;
+}
+
+.calendar-weekdays div:last-child {
+    color: #9bbcff;
+}
+
+.day {
+    min-height: 65px;
+    padding: 8px 2px;
+    border: 1px solid #34486c;
+    border-radius: 8px;
+    background: #1b2a49;
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 5px;
+}
+
+.day:hover {
+    background: #344b72;
+}
+
+.day.today {
+    border: 2px solid #e8ce7f;
+}
+
+.day.selected {
+    background: #806b3c;
+    border: 2px solid #ffe7a1;
+    color: white;
+}
+
+.day.empty {
+    visibility: hidden;
+    cursor: default;
+}
+
+.day-number {
+    font-weight: bold;
+}
+
+.task-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #f5d989;
+}
+
+.selected-date-area {
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 10px;
+    background: #1a2948;
+    border: 1px solid #445879;
+}
+
+.selected-date-title {
+    color: #f5d989;
+    font-size: 17px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.selected-task {
+    padding: 7px 0;
+    border-bottom: 1px solid #34486c;
+    font-size: 15px;
+}
+
+.no-selected-task {
+    color: #b9c6e3;
+    font-size: 14px;
+}
+
+.today-button {
+    display: block;
+    margin: 15px auto 0;
+    padding: 9px 20px;
+    background: #263c64;
+    color: #ffe7a1;
+    border: 1px solid #d6b86a;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.todo-section {
+    padding-top: 10px;
+}
+
+.todo-title {
+    text-align: center;
+    font-size: 32px;
+    color: #f5d989;
+    letter-spacing: 3px;
+    margin: 0 0 20px;
+}
+
+.input-area {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+#taskInput {
+    flex: 1;
+    min-width: 0;
+    padding: 15px;
+    border: 2px solid #53678e;
+    border-radius: 10px;
+    background: #101c36;
+    color: white;
+    font-size: 16px;
+}
+
+#taskInput::placeholder {
+    color: #9baac7;
+}
+
+#addButton {
+    padding: 0 22px;
+    border: none;
+    border-radius: 10px;
+    background: #c6a85c;
+    color: #171b28;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#addButton:hover {
+    background: #e5ca80;
+}
+
+.date-input-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    color: #d5dff1;
+    font-size: 14px;
+}
+
+#newTaskDate {
+    padding: 9px;
+    border: 1px solid #53678e;
+    border-radius: 8px;
+    background: #101c36;
+    color: white;
+    font-size: 14px;
+}
+
+#taskCount {
+    color: #c9d5ec;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.task-item {
+    padding: 15px;
+    border: 1px solid #4b5d7e;
+    border-radius: 12px;
+    background: #192846;
+}
+
+.task-main {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.task-main input[type="checkbox"] {
+    width: 22px;
+    height: 22px;
+    accent-color: #d6b86a;
+    flex-shrink: 0;
+}
+
+.task-text {
+    flex: 1;
+    overflow-wrap: anywhere;
+}
+
+.task-text.completed {
+    text-decoration: line-through;
+    color: #8b98b1;
+}
+
+.task-date {
+    display: block;
+    margin: 8px 0 0 34px;
+    color: #c9d5ec;
+    font-size: 13px;
+}
+
+.task-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0 0 34px;
+}
+
+.task-buttons button {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.edit-button {
+    background: #d6b86a;
+    color: #171b28;
+}
+
+.delete-button {
+    background: #8b4350;
+    color: white;
+}
+
+.date-edit {
+    display: none;
+    margin: 15px 0 0 34px;
+    padding: 15px;
+    border-radius: 10px;
+    background: #101c36;
+    border: 1px solid #61749a;
+}
+
+.date-edit.show {
+    display: block;
+}
+
+.date-edit-title {
+    color: #f5d989;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.date-edit label {
+    display: block;
+    font-size: 14px;
+    margin: 10px 0 6px;
+}
+
+.date-edit input {
+    padding: 10px;
+    border-radius: 7px;
+    border: 1px solid #53678e;
+    background: #1b2a49;
+    color: white;
+    font-size: 15px;
+}
+
+.date-edit-buttons {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+}
+
+.date-edit-buttons button {
+    padding: 9px 12px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.save-date {
+    background: #668e69;
+    color: white;
+}
+
+.cancel-date {
+    background: #536078;
+    color: white;
+}
+
+.empty-message {
+    text-align: center;
+    padding: 25px 10px;
+    color: #aebbd4;
+    font-size: 15px;
+}
+
+footer {
+    text-align: center;
+    margin-top: 35px;
+    color: #9baac7;
+    font-family: Georgia, serif;
+    font-size: 12px;
+    letter-spacing: 4px;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 15px 8px;
+        font-size: 15px;
+    }
+
+    .container {
+        padding: 20px 13px;
+    }
+
+    h1 {
+        font-size: 32px;
+    }
+
+    .animal-area {
+        gap: 6px;
+    }
+
+    .animal-card {
+        font-size: 27px;
+        padding: 10px 3px;
+    }
+
+    .animal-card span {
+        font-size: 11px;
+    }
+
+    .calendar {
+        padding: 12px 8px;
+    }
+
+    .month-button {
+        font-size: 17px;
+    }
+
+    .month-nav {
+        width: 40px;
+        height: 42px;
+    }
+
+    .day {
+        min-height: 50px;
+        font-size: 14px;
+    }
+
+    .todo-title {
+        font-size: 26px;
+    }
+
+    #addButton {
+        padding: 0 13px;
+    }
+
+    .task-main {
+        gap: 8px;
+    }
+
+    .task-buttons,
+    .date-edit {
+        margin-left: 0;
+    }
+
+    .task-date {
+        margin-left: 30px;
+    }
+
+    .moon {
+        font-size: 45px;
+        right: 10px;
+    }
+
+    .background-dino {
+        font-size: 55px;
+    }
+
+    .floating-tonkatsu {
+        font-size: 30px;
+        opacity: 0.22;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars" id="stars"></div>
+
+<!-- 背景のとんかつ -->
+<div class="tonkatsu-background" id="tonkatsuBackground"></div>
+
+<div class="moon">🌙</div>
+<div class="background-dino dino-one">🦖</div>
+<div class="background-dino dino-two">🦕</div>
+
+<div class="container">
+
+<header>
+    <h1>MY TASKS</h1>
+    <div class="subtitle">YOUR DAILY STORY</div>
+</header>
+
+<div class="animal-area">
+    <div class="animal-card">🐱<span>ねこ</span></div>
+    <div class="animal-card">🐶<span>いぬ</span></div>
+    <div class="animal-card">🐰<span>うさぎ</span></div>
+    <div class="animal-card">🦖<span>恐竜</span></div>
+</div>
+
+<section class="calendar">
+    <h2 class="section-title">📅 カレンダー</h2>
+
+    <div class="calendar-header">
+        <button class="month-nav" id="prevMonth" aria-label="前の月">◀</button>
+
+        <button class="month-button" id="monthDisplay" title="今月に戻る">
+            2026年12月 ▼
+        </button>
+
+        <button class="month-nav" id="nextMonth" aria-label="次の月">▶</button>
+    </div>
+
+    <div class="calendar-weekdays">
+        <div>日</div>
+        <div>月</div>
+        <div>火</div>
+        <div>水</div>
+        <div>木</div>
+        <div>金</div>
+        <div>土</div>
+    </div>
+
+    <div class="calendar-days" id="calendarDays"></div>
+
+    <button class="today-button" id="todayButton">📍 今日に戻る</button>
+
+    <div class="selected-date-area">
+        <div class="selected-date-title" id="selectedDateTitle"></div>
+        <div id="selectedDateTasks"></div>
+    </div>
+</section>
+
+<section class="todo-section">
+    <h2 class="todo-title">🍱 とんかつ 🍱</h2>
+
+    <div class="input-area">
+        <input
+            type="text"
+            id="taskInput"
+            placeholder="やることを入力"
+            maxlength="100"
+        >
+        <button id="addButton">追加</button>
+    </div>
+
+    <div class="date-input-area">
+        <label for="newTaskDate">📅 期限：</label>
+        <input type="date" id="newTaskDate">
+    </div>
+
+    <div id="taskCount"></div>
+    <div class="task-list" id="taskList"></div>
+</section>
+
+<footer>THE SHOW MUST GO ON</footer>
+
+</div>
+
+<script>
+const taskInput = document.getElementById("taskInput");
+const newTaskDate = document.getElementById("newTaskDate");
+const addButton = document.getElementById("addButton");
+const taskList = document.getElementById("taskList");
+const taskCount = document.getElementById("taskCount");
+
+const calendarDays = document.getElementById("calendarDays");
+const monthDisplay = document.getElementById("monthDisplay");
+const selectedDateTitle = document.getElementById("selectedDateTitle");
+const selectedDateTasks = document.getElementById("selectedDateTasks");
+
+let tasks = [];
+
+try {
+    const savedTasks = localStorage.getItem("myTasks");
+
+    if (savedTasks) {
+        const parsedTasks = JSON.parse(savedTasks);
+
+        if (Array.isArray(parsedTasks)) {
+            tasks = parsedTasks;
+        }
+    }
+} catch (error) {
+    console.error("保存された予定を読み込めませんでした。", error);
+}
+
+const today = new Date();
+
+let currentYear = today.getFullYear();
+let currentMonth = today.getMonth();
+let selectedDate = formatDate(today);
+
+function formatDate(date) {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+
+    return `${year}-${month}-${day}`;
+}
+
+function saveTasks() {
+    try {
+        localStorage.setItem("myTasks", JSON.stringify(tasks));
+    } catch (error) {
+        alert("保存できませんでした。ブラウザの保存容量などを確認してください。");
+    }
+}
+
+// 背景にとんかつを20個表示する
+const tonkatsuBackground =
+    document.getElementById("tonkatsuBackground");
+
+const tonkatsuPositions = [
+    [5, 8], [22, 12], [45, 5], [70, 10], [90, 18],
+    [12, 28], [35, 25], [58, 30], [82, 35], [96, 48],
+    [4, 50], [25, 45], [48, 55], [72, 50], [88, 62],
+    [10, 75], [32, 82], [55, 76], [75, 88], [94, 82]
+];
+
+tonkatsuPositions.forEach((position, index) => {
+    const tonkatsu = document.createElement("span");
+
+    tonkatsu.className = "floating-tonkatsu";
+    tonkatsu.textContent = "🍱";
+
+    tonkatsu.style.left = position[0] + "%";
+    tonkatsu.style.top = position[1] + "%";
+
+    tonkatsu.style.fontSize =
+        (30 + Math.random() * 35) + "px";
+
+    tonkatsu.style.opacity =
+        (0.15 + Math.random() * 0.2).toString();
+
+    tonkatsu.style.animationDuration =
+        (5 + Math.random() * 6) + "s";
+
+    tonkatsu.style.animationDelay =
+        (Math.random() * 5) + "s";
+
+    tonkatsuBackground.appendChild(tonkatsu);
+});
+
+// 星を表示する
+const stars = document.getElementById("stars");
+
+for (let i = 0; i < 45; i++) {
+    const star = document.createElement("span");
+
+    star.className = "star";
+    star.textContent = "✦";
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+    star.style.animationDelay = Math.random() * 3 + "s";
+    star.style.fontSize = (Math.random() * 10 + 7) + "px";
+
+    stars.appendChild(star);
+}
+
+// 予定を追加する
+function addTask() {
+    const text = taskInput.value.trim();
+
+    if (text === "") {
+        return;
+    }
+
+    const task = {
+        id: Date.now().toString() + Math.random().toString(16).slice(2),
+        text: text,
+        date: newTaskDate.value,
+        completed: false
+    };
+
+    tasks.push(task);
+
+    saveTasks();
+    renderTasks();
+    renderCalendar();
+
+    taskInput.value = "";
+    taskInput.focus();
+}
+
+addButton.addEventListener("click", addTask);
+
+taskInput.addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        addTask();
+    }
+});
+
+// 予定一覧を表示する
+function renderTasks() {
+    taskList.innerHTML = "";
+
+    if (tasks.length === 0) {
+        const message = document.createElement("div");
+
+        message.className = "empty-message";
+        message.textContent =
+            "まだやることがありません。上の欄に入力して追加しましょう。";
+
+        taskList.appendChild(message);
+        taskCount.textContent = "";
+
+        return;
+    }
+
+    const remaining = tasks.filter(task => !task.completed).length;
+
+    taskCount.textContent =
+        `残り ${remaining} 件 / 全 ${tasks.length} 件`;
+
+    tasks.forEach(task => {
+        const item = document.createElement("div");
+        item.className = "task-item";
+
+        const main = document.createElement("div");
+        main.className = "task-main";
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = task.completed;
+
+        checkbox.addEventListener("change", function() {
+            task.completed = checkbox.checked;
+
+            saveTasks();
+            renderTasks();
+            renderCalendar();
+        });
+
+        const text = document.createElement("span");
+        text.className = "task-text";
+        text.textContent = task.text;
+
+        if (task.completed) {
+            text.classList.add("completed");
+        }
+
+        main.appendChild(checkbox);
+        main.appendChild(text);
+        item.appendChild(main);
+
+        if (task.date) {
+            const dateLabel = document.createElement("div");
+
+            dateLabel.className = "task-date";
+            dateLabel.textContent = "📅 期限：" + task.date;
+
+            item.appendChild(dateLabel);
+        }
+
+        const buttons = document.createElement("div");
+        buttons.className = "task-buttons";
+
+        const editButton = document.createElement("button");
+        editButton.className = "edit-button";
+        editButton.textContent = "📅 期限を変更する";
+
+        const deleteButton = document.createElement("button");
+        deleteButton.className = "delete-button";
+        deleteButton.textContent = "🗑 削除";
+
+        buttons.appendChild(editButton);
+        buttons.appendChild(deleteButton);
+
+        item.appendChild(buttons);
+
+        // 期限変更パネル
+        const editPanel = document.createElement("div");
+        editPanel.className = "date-edit";
+
+        const panelTitle = document.createElement("div");
+        panelTitle.className = "date-edit-title";
+        panelTitle.textContent = "📅 予定の期限を変更";
+
+        const currentDateLabel = document.createElement("div");
+        currentDateLabel.style.fontSize = "13px";
+        currentDateLabel.style.color = "#c9d5ec";
+
+        currentDateLabel.textContent =
+            "現在の期限：" + (task.date || "設定なし");
+
+        const label = document.createElement("label");
+        label.textContent = "新しい期限を選んでください";
+
+        const dateInput = document.createElement("input");
+        dateInput.type = "date";
+        dateInput.value = task.date || "";
+
+        const editButtons = document.createElement("div");
+        editButtons.className = "date-edit-buttons";
+
+        const saveButton = document.createElement("button");
+        saveButton.className = "save-date";
+        saveButton.textContent = "✅ この日付に変更！";
+
+        const cancelButton = document.createElement("button");
+        cancelButton.className = "cancel-date";
+        cancelButton.textContent = "変更をやめる";
+
+        saveButton.addEventListener("click", function() {
+            task.date = dateInput.value;
+
+            saveTasks();
+            renderTasks();
+            renderCalendar();
+        });
+
+        cancelButton.addEventListener("click", function() {
+            editPanel.classList.remove("show");
+        });
+
+        editButtons.appendChild(saveButton);
+        editButtons.appendChild(cancelButton);
+
+        editPanel.appendChild(panelTitle);
+        editPanel.appendChild(currentDateLabel);
+        editPanel.appendChild(label);
+        editPanel.appendChild(dateInput);
+        editPanel.appendChild(editButtons);
+
+        editButton.addEventListener("click", function() {
+            editPanel.classList.toggle("show");
+        });
+
+        deleteButton.addEventListener("click", function() {
+            if (confirm("この予定を削除しますか？")) {
+                tasks = tasks.filter(t => t.id !== task.id);
+
+                saveTasks();
+                renderTasks();
+                renderCalendar();
+            }
+        });
+
+        item.appendChild(editPanel);
+        taskList.appendChild(item);
+    });
+}
+
+// カレンダーを表示する
+function renderCalendar() {
+    calendarDays.innerHTML = "";
+
+    monthDisplay.textContent =
+        `${currentYear}年${currentMonth + 1}月 ▼`;
+
+    const firstDay =
+        new Date(currentYear, currentMonth, 1).getDay();
+
+    const lastDate =
+        new Date(currentYear, currentMonth + 1, 0).getDate();
+
+    for (let i = 0; i < firstDay; i++) {
+        const empty = document.createElement("div");
+
+        empty.className = "day empty";
+        calendarDays.appendChild(empty);
+    }
+
+    for (let day = 1; day <= lastDate; day++) {
+        const dateString =
+            `${currentYear}-${String(currentMonth + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+
+        const button = document.createElement("button");
+        button.className = "day";
+
+        const dayNumber = document.createElement("span");
+        dayNumber.className = "day-number";
+        dayNumber.textContent = day;
+
+        button.appendChild(dayNumber);
+
+        const hasTask =
+            tasks.some(task => task.date === dateString);
+
+        if (hasTask) {
+            const dot = document.createElement("span");
+
+            dot.className = "task-dot";
+            button.appendChild(dot);
+        }
+
+        if (dateString === formatDate(today)) {
+            button.classList.add("today");
+        }
+
+        if (dateString === selectedDate) {
+            button.classList.add("selected");
+        }
+
+        button.addEventListener("click", function() {
+            selectedDate = dateString;
+            renderCalendar();
+        });
+
+        calendarDays.appendChild(button);
+    }
+
+    renderSelectedDateTasks();
+}
+
+// 選択した日の予定を表示する
+function renderSelectedDateTasks() {
+    selectedDateTitle.textContent = "📌 " + selectedDate;
+
+    selectedDateTasks.innerHTML = "";
+
+    const dayTasks =
+        tasks.filter(task => task.date === selectedDate);
+
+    if (dayTasks.length === 0) {
+        const message = document.createElement("div");
+
+        message.className = "no-selected-task";
+        message.textContent = "この日の予定はありません。";
+
+        selectedDateTasks.appendChild(message);
+
+        return;
+    }
+
+    dayTasks.forEach(task => {
+        const line = document.createElement("div");
+
+        line.className = "selected-task";
+        line.textContent =
+            (task.completed ? "✅ " : "・") + task.text;
+
+        selectedDateTasks.appendChild(line);
+    });
+}
+
+// 前の月
+document.getElementById("prevMonth").addEventListener("click", function() {
+    currentMonth--;
+
+    if (currentMonth < 0) {
+        currentMonth = 11;
+        currentYear--;
+    }
+
+    renderCalendar();
+});
+
+// 次の月
+document.getElementById("nextMonth").addEventListener("click", function() {
+    currentMonth++;
+
+    if (currentMonth > 11) {
+        currentMonth = 0;
+        currentYear++;
+    }
+
+    renderCalendar();
+});
+
+// 年月ボタンを押すと今月に戻る
+monthDisplay.addEventListener("click", function() {
+    currentYear = today.getFullYear();
+    currentMonth = today.getMonth();
+    selectedDate = formatDate(today);
+
+    renderCalendar();
+});
+
+// 今日に戻るボタン
+document.getElementById("todayButton").addEventListener("click", function() {
+    currentYear = today.getFullYear();
+    currentMonth = today.getMonth();
+    selectedDate = formatDate(today);
+
+    renderCalendar();
+});
+
+// 最初の表示
+renderTasks();
+renderCalendar();
+</script>
+
+</body>
+</html>
